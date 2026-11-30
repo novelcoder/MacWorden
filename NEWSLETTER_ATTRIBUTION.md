@@ -17,7 +17,7 @@ The function serves both author sites. The form posts
   MailerLite or writing a row.
 - `elapsed_ms` is the time the form was on screen. Under one second is rejected with a
   retryable error; a missing value is accepted for older forms.
-- Browsers are limited by CORS to the two sites' origins.
+- Browsers are limited by CORS to the three sites' origins.
 
 ## Responses
 

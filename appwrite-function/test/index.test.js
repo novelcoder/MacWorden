@@ -408,14 +408,15 @@ test('CORS reflects only the sites that use this function', async () => {
   const jamie = await run({ email: 'reader@example.com' }, { headers: { origin: 'https://jamiemcfarlane.com' } });
   assert.equal(jamie.result.headers['Access-Control-Allow-Origin'], 'https://jamiemcfarlane.com');
 
-  // Bellingwood has no website, so it adds no allowed origin.
-  const bellingwood = await run(
-    { site: 'bellingwood', email: 'reader@example.com' },
-    { headers: { origin: 'https://bellingwood.example' } }
-  );
-  assert.equal('Access-Control-Allow-Origin' in bellingwood.result.headers, false);
+  for (const origin of ['https://bellingwoodbooks.com', 'https://www.bellingwoodbooks.com']) {
+    const bellingwood = await run(
+      { site: 'bellingwood', email: 'reader@example.com' },
+      { headers: { origin } }
+    );
+    assert.equal(bellingwood.result.headers['Access-Control-Allow-Origin'], origin);
+  }
 
-  for (const origin of ['https://evil.example', 'http://macworden.com', 'null', undefined]) {
+  for (const origin of ['https://evil.example', 'http://macworden.com', 'http://bellingwoodbooks.com', 'https://bellingwood.example', 'null', undefined]) {
     const { result } = await run({ email: 'reader@example.com' }, { headers: { origin } });
     assert.equal('Access-Control-Allow-Origin' in result.headers, false, String(origin));
     assert.equal(result.headers.Vary, 'Origin');
