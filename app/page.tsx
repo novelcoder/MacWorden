@@ -80,10 +80,9 @@ export default async function HomePage({
   );
   const preorderBookCount = catalogBooks.filter(({ status }) => isPreorderStatus(status)).length;
   const upcomingBookCount = catalogBooks.filter(({ status }) => isUpcomingStatus(status)).length;
-  const heroTag =
-    heroCatalogBook && isUpcomingStatus(heroCatalogBook.status)
-      ? bookStatusDisplay(heroCatalogBook.status).label
-      : "Coming Soon";
+  const heroTag = heroCatalogBook
+    ? bookStatusDisplay(heroCatalogBook.status).label
+    : "Coming Soon";
   const upcomingStat =
     preorderBookCount > 0
       ? { count: preorderBookCount, lines: ["Available to", "Preorder"] }
