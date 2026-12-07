@@ -1003,6 +1003,16 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  .footer-email {
+    margin: 0.5rem 0 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--paper-dim);
+    overflow-wrap: anywhere;
+  }
+  .footer-email a { color: var(--gold); text-underline-offset: 0.2em; }
+  .footer-email a:hover { color: var(--paper); }
   .footer-links {
     display: flex;
     gap: 2rem;
