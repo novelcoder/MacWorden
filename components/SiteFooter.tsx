@@ -15,6 +15,10 @@ function SiteFooterView({ sourceKey }: { sourceKey: string | null }) {
         <div>
           <div className="footer-brand">MAC WORDEN</div>
           <div className="footer-copy">&copy; 2026 Mac Worden &middot; All Rights Reserved</div>
+          <p className="footer-email">
+            Author email:{" "}
+            <a href="mailto:macworden@fickledragon.com">macworden@fickledragon.com</a>
+          </p>
           <p className="footer-disclosure">{AMAZON_ASSOCIATE_DISCLOSURE}</p>
         </div>
         <ul className="footer-links">
