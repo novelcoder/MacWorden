@@ -18,7 +18,7 @@ const env = {
   MAILERLITE_API_KEY: 'test-api-key',
   MAILERLITE_GROUP_ID: '12345',
   MAILERLITE_GROUP_ID_JAMIEMCFARLANE: '67890',
-  MAILERLITE_GROUP_ID_BELLINGWOOD: '24680',
+  MAILERLITE_GROUP_ID_COZY_READERS: '24680',
   APPWRITE_FUNCTION_API_ENDPOINT: 'https://appwrite.test/v1',
   APPWRITE_FUNCTION_PROJECT_ID: 'project-id',
 };
@@ -265,22 +265,24 @@ test('site selects the MailerLite group and labels the event', async () => {
   assert.equal(events[0].site_key, 'jamie_mcfarlane');
 });
 
-test('site bellingwood posts to the Bellingwood group and labels the event', async () => {
-  const { result, mailerLiteCalls, events } = await run({
-    site: 'bellingwood',
-    email: 'reader@example.com',
-    signup_path: '/',
+for (const site of ['cozy-readers', 'bellingwood']) {
+  test(`site ${site} posts to the cozy-readers group and labels the event`, async () => {
+    const { result, mailerLiteCalls, events } = await run({
+      site,
+      email: 'reader@example.com',
+      signup_path: '/',
+    });
+    assert.equal(result.status, 200);
+    assert.match(mailerLiteCalls[0].url, /\/groups\/24680\/subscribers$/);
+    assert.equal(events.length, 1);
+    assert.equal(events[0].site_key, 'bellingwood');
   });
-  assert.equal(result.status, 200);
-  assert.match(mailerLiteCalls[0].url, /\/groups\/24680\/subscribers$/);
-  assert.equal(events.length, 1);
-  assert.equal(events[0].site_key, 'bellingwood');
-});
+}
 
-test('bellingwood without a configured group fails without calling MailerLite', async () => {
+test('cozy-readers without a configured group fails without calling MailerLite', async () => {
   const { result, mailerLiteCalls, events } = await run(
-    { site: 'bellingwood', email: 'reader@example.com' },
-    { removeEnv: ['MAILERLITE_GROUP_ID_BELLINGWOOD'] }
+    { site: 'cozy-readers', email: 'reader@example.com' },
+    { removeEnv: ['MAILERLITE_GROUP_ID_COZY_READERS'] }
   );
   assert.equal(result.status, 503);
   assert.equal(result.body.code, 'subscription_unavailable');
@@ -410,7 +412,7 @@ test('CORS reflects only the sites that use this function', async () => {
 
   for (const origin of ['https://bellingwoodbooks.com', 'https://www.bellingwoodbooks.com']) {
     const bellingwood = await run(
-      { site: 'bellingwood', email: 'reader@example.com' },
+      { site: 'cozy-readers', email: 'reader@example.com' },
       { headers: { origin } }
     );
     assert.equal(bellingwood.result.headers['Access-Control-Allow-Origin'], origin);
