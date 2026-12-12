@@ -410,7 +410,12 @@ test('CORS reflects only the sites that use this function', async () => {
   const jamie = await run({ email: 'reader@example.com' }, { headers: { origin: 'https://jamiemcfarlane.com' } });
   assert.equal(jamie.result.headers['Access-Control-Allow-Origin'], 'https://jamiemcfarlane.com');
 
-  for (const origin of ['https://bellingwoodbooks.com', 'https://www.bellingwoodbooks.com']) {
+  for (const origin of [
+    'https://bellingwoodbooks.com',
+    'https://www.bellingwoodbooks.com',
+    'https://fickledragon.com',
+    'https://www.fickledragon.com',
+  ]) {
     const bellingwood = await run(
       { site: 'cozy-readers', email: 'reader@example.com' },
       { headers: { origin } }
@@ -418,7 +423,7 @@ test('CORS reflects only the sites that use this function', async () => {
     assert.equal(bellingwood.result.headers['Access-Control-Allow-Origin'], origin);
   }
 
-  for (const origin of ['https://evil.example', 'http://macworden.com', 'http://bellingwoodbooks.com', 'https://bellingwood.example', 'null', undefined]) {
+  for (const origin of ['https://evil.example', 'http://macworden.com', 'http://bellingwoodbooks.com', 'http://fickledragon.com', 'https://bellingwood.example', 'null', undefined]) {
     const { result } = await run({ email: 'reader@example.com' }, { headers: { origin } });
     assert.equal('Access-Control-Allow-Origin' in result.headers, false, String(origin));
     assert.equal(result.headers.Vary, 'Origin');
