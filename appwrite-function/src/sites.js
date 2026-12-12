@@ -8,15 +8,20 @@ export const DEFAULT_SITE = 'macworden';
 // shared MAILERLITE_API_KEY. A Google source key must contain `requiredSegment` (when set)
 // and none of `rejectedSegments`. attribution_routes is shared, so Jamie's site rejects Mac
 // Worden's `mw` keys but does not force a segment of its own.
-// The cozy-readers list, signed up from bellingwoodbooks.com. `siteKey` names the website in
-// signup events, so it stays `bellingwood`.
+// The cozy-readers list, signed up from bellingwoodbooks.com and the fickledragon.com holiday
+// page. `siteKey` names the website in signup events, so it stays `bellingwood`.
 const COZY_READERS = {
   siteKey: 'bellingwood',
   groupIdEnv: 'MAILERLITE_GROUP_ID_COZY_READERS',
   apiKeyEnv: 'MAILERLITE_API_KEY_COZY_READERS',
   requiredSegment: null,
   rejectedSegments: ['mw'],
-  origins: ['https://bellingwoodbooks.com', 'https://www.bellingwoodbooks.com'],
+  origins: [
+    'https://bellingwoodbooks.com',
+    'https://www.bellingwoodbooks.com',
+    'https://fickledragon.com',
+    'https://www.fickledragon.com',
+  ],
 };
 
 export const SITES = {
